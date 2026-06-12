@@ -1,0 +1,15 @@
+{
+  "name": "aquila-alpine-migration",
+  "version": "0.1.0",
+  "description": "First-person golden eagle soaring game — an autumn migration across the Alps. No build step; static ES modules.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve -l 8080 .",
+    "shot": "node tools/shot.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.60.0",
+    "three": "^0.160.0"
+  }
+}

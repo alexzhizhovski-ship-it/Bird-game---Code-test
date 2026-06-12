@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+shots/*
+!shots/15-fp-golden.png
+!shots/14-eagle-close.png
+!shots/13-night.png

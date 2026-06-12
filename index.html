@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>AQUILA — An Alpine Migration</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; overflow: hidden; height: 100%;
+    background: #0a0e14; cursor: default;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; }
+
+  /* ------- title / pause screen ------- */
+  #overlay {
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 65%, rgba(10,14,20,0.55), rgba(6,8,12,0.92));
+    color: #d8d2c4; text-align: center;
+    transition: opacity 1.6s ease;
+  }
+  #overlay.hidden { opacity: 0; pointer-events: none; }
+  #overlay h1 {
+    font-size: clamp(40px, 7vw, 86px); font-weight: normal;
+    letter-spacing: 0.42em; margin: 0 0 4px 0.42em; color: #e8e0cd;
+    text-shadow: 0 0 40px rgba(255, 200, 120, 0.25);
+  }
+  #overlay h2 {
+    font-size: clamp(13px, 1.4vw, 17px); font-weight: normal; font-style: italic;
+    letter-spacing: 0.30em; margin: 0 0 48px 0.30em; color: #9a937f;
+  }
+  #overlay .keys {
+    font-size: 14px; line-height: 2.1; color: #b0a890; letter-spacing: 0.06em;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+  }
+  #overlay .keys b {
+    display: inline-block; min-width: 86px; color: #ddd5bf;
+    font-weight: 600; letter-spacing: 0.12em;
+  }
+  #begin {
+    margin-top: 44px; padding: 13px 54px;
+    background: none; color: #d8d2c4;
+    border: 1px solid rgba(216, 210, 196, 0.45); border-radius: 2px;
+    font-family: Georgia, serif; font-size: 16px; letter-spacing: 0.34em; text-indent: 0.34em;
+    cursor: pointer; transition: all 0.4s;
+  }
+  #begin:hover { background: rgba(216,210,196,0.12); border-color: #d8d2c4; }
+  #loading { margin-top: 44px; font-size: 13px; letter-spacing: 0.3em; color: #9a937f; }
+
+  /* ------- in-world whisper text ------- */
+  #whisper {
+    position: fixed; left: 0; right: 0; bottom: 9vh; z-index: 5;
+    text-align: center; pointer-events: none;
+    color: rgba(235, 228, 210, 0.92); font-size: clamp(16px, 1.8vw, 22px);
+    font-style: italic; letter-spacing: 0.14em;
+    text-shadow: 0 1px 18px rgba(0,0,0,0.75);
+    opacity: 0; transition: opacity 2.2s ease;
+  }
+  #whisper.show { opacity: 1; }
+
+  /* ------- optional telemetry (H to toggle; hidden by default) ------- */
+  #telemetry {
+    position: fixed; top: 18px; left: 22px; z-index: 5; display: none;
+    font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 12px;
+    letter-spacing: 0.18em; color: rgba(230, 224, 208, 0.75);
+    text-shadow: 0 1px 6px rgba(0,0,0,0.8); pointer-events: none; line-height: 1.9;
+  }
+  #telemetry .bar {
+    width: 130px; height: 3px; background: rgba(255,255,255,0.18); margin: 3px 0 8px;
+  }
+  #telemetry .bar i { display: block; height: 100%; background: rgba(235, 220, 180, 0.85); }
+
+  #fade {
+    position: fixed; inset: 0; z-index: 8; pointer-events: none;
+    background: #fff; opacity: 0; transition: opacity 0.5s;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="fade"></div>
+<div id="whisper"></div>
+<div id="telemetry">
+  <div>ALT <span id="t-alt">—</span> M &nbsp;·&nbsp; <span id="t-spd">—</span> KM/H &nbsp;·&nbsp; VARIO <span id="t-var">—</span></div>
+  <div class="bar"><i id="t-sta"></i></div>
+</div>
+<div id="overlay">
+  <h1>AQUILA</h1>
+  <h2>an alpine migration · autumn</h2>
+  <div class="keys">
+    <div><b>MOUSE</b> lead the eagle — bank and pitch</div>
+    <div><b>SPACE</b> hold to beat your wings <span style="opacity:.55">(costs strength)</span></div>
+    <div><b>SHIFT / W</b> tuck into a dive &nbsp;·&nbsp; <b>S</b> flare &amp; brake</div>
+    <div><b>C</b> leave the eagle's eyes &nbsp;·&nbsp; <b>H</b> instruments &nbsp;·&nbsp; <b>ESC</b> rest</div>
+  </div>
+  <div class="keys" style="margin-top:34px; font-style:italic; color:#857e6c">
+    Ride the rising air. Fly south. The pass is far beyond the third ridge.
+  </div>
+  <div id="loading">PREPARING THE MOUNTAINS …</div>
+  <button id="begin" style="display:none">TAKE FLIGHT</button>
+</div>
+<script type="importmap">
+  { "imports": { "three": "./lib/three.module.js" } }
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
